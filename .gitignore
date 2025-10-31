@@ -1,0 +1,7 @@
+node_modules
+.dist
+.dist-dev
+worker/*.map
+dist
+.DS_Store
+wrangler.toml.local

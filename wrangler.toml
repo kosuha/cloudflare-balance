@@ -1,0 +1,33 @@
+name = "balance-cloudflare-backend"
+main = "src/index.ts"
+compatibility_date = "2024-06-20"
+workers_dev = true
+node_compat = false
+
+[vars]
+API_VERSION = "v1"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[durable_objects.bindings]]
+name = "PORTFOLIO_HUB"
+class_name = "PortfolioHubDurableObject"
+
+[[kv_namespaces]]
+binding = "KV_CACHE"
+id = "KV_CACHE_PROD_PLACEHOLDER"
+preview_id = "KV_CACHE_DEV_PLACEHOLDER"
+
+[[d1_databases]]
+binding = "D1_MAIN"
+database_name = "balance-main"
+database_id = "D1_MAIN_DB_PLACEHOLDER"
+
+[[r2_buckets]]
+binding = "R2_ARCHIVE"
+bucket_name = "balance-archive"
+
+[[migrations]]
+tag = "0001_init"
+new_classes = ["PortfolioHubDurableObject"]
